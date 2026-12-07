@@ -4,10 +4,16 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#C7A6FF"
-        android:pathData="M54,28 L80,54 L72,62 L54,44 L36,62 L28,54 Z" />
-    <path
-        android:fillColor="#9D5CFF"
-        android:pathData="M54,48 L80,74 L72,82 L54,64 L36,82 L28,74 Z" />
+    <!-- soft glow -->
+    <path android:pathData="M39,44.7 L54,33.7 L69,44.7" android:strokeColor="#556FA8FF" android:strokeWidth="12" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M39,56.5 L54,44.7 L69,56.5" android:strokeColor="#556FA8FF" android:strokeWidth="12" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <!-- barbell -->
+    <path android:pathData="M39,63.3 L69.5,63.3" android:strokeColor="#8F7BFF" android:strokeWidth="3.4" android:strokeLineCap="round" />
+    <path android:pathData="M35,57.5 L35,69.5" android:strokeColor="#7F6CFF" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M28.6,61 L28.6,66.2" android:strokeColor="#7F6CFF" android:strokeWidth="5.5" android:strokeLineCap="round" />
+    <path android:pathData="M73,57.5 L73,69.5" android:strokeColor="#7F6CFF" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M79.4,61 L79.4,66.2" android:strokeColor="#7F6CFF" android:strokeWidth="5.5" android:strokeLineCap="round" />
+    <!-- chevrons -->
+    <path android:pathData="M39,56.5 L54,44.7 L69,56.5" android:strokeColor="#CFE6FF" android:strokeWidth="7.2" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M39,44.7 L54,33.7 L69,44.7" android:strokeColor="#E6F6FF" android:strokeWidth="7.2" android:strokeLineCap="round" android:strokeLineJoin="round" />
 </vector>
