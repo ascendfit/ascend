@@ -11,6 +11,15 @@ ascendKeystore.writeBytes(
     Base64.getDecoder().decode(file("signing/ascend.p12.b64").readText().trim())
 )
 
+// The launcher icon is the same image the website uses, downloaded at build time.
+val generatedRes = layout.buildDirectory.get().asFile.resolve("generated-res")
+val iconDir = generatedRes.resolve("mipmap-xxxhdpi")
+iconDir.mkdirs()
+java.net.URL("https://raw.githubusercontent.com/ascendfit/ascend/main/icon-maskable-512.png")
+    .openStream().use { input ->
+        iconDir.resolve("ic_launcher.png").outputStream().use { out -> input.copyTo(out) }
+    }
+
 android {
     namespace = "com.ascendfit.ascend"
     compileSdk = 34
@@ -19,8 +28,12 @@ android {
         applicationId = "com.ascendfit.ascend"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
+    }
+
+    sourceSets {
+        getByName("main") { res.srcDir(generatedRes) }
     }
 
     signingConfigs {
