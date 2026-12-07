@@ -1,0 +1,51 @@
+name: Build ASCEND APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle :app:assembleDebug --stacktrace 2>&1 | tee ../build.log
+
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Ascend.apk
+          gh release delete apk-latest --yes --cleanup-tag || true
+          gh release create apk-latest Ascend.apk --title "ASCEND Android app (latest)" --notes "Download Ascend.apk and install it."
+
+      - name: Publish error summary if the build failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -E "^e: |error:|What went wrong|FAILED" -A3 build.log | head -80 > errors.txt || true
+          [ -s errors.txt ] || tail -60 build.log > errors.txt
+          gh release delete apk-build-failed --yes --cleanup-tag || true
+          gh release create apk-build-failed errors.txt --title "ASCEND build failed" --notes "Open errors.txt and send its text to Claude."
